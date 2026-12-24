@@ -1,0 +1,47 @@
+name: Publish verified Mac package
+on:
+  push:
+    tags:
+      - 'v1.4.1'
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.repository == 'nwverse/naiwa-emoji'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the public tag and packaged files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" package
+          cd package
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd downloads
+          sha256sum --check --strict SHA256SUMS.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json
+          catalog = Path("Naiwa-Catalog-1.4.1.json").read_bytes()
+          groups = json.loads(catalog)
+          entries = [entry for group in groups for entry in group["items"]]
+          assert len(groups) == 9 and len(entries) == len({e["id"] for e in entries}) == 526
+          with ZipFile("Naiwa-Emoji-1.4.1-macOS-arm64.zip") as z:
+              assert z.testzip() is None
+              assert z.read("奶蛙表情.app/Contents/Resources/starter.json") == catalog
+              assert z.getinfo("奶蛙表情.app/Contents/MacOS/Naiwa").external_attr >> 16 & 0o111
+          PY
+      - name: Create GitHub Release
+        working-directory: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "奶蛙表情 1.4.1 · macOS Apple 芯片版" --notes-file RELEASE.md \
+            downloads/Naiwa-Emoji-1.4.1-macOS-arm64.zip \
+            downloads/Naiwa-Catalog-1.4.1.json downloads/SHA256SUMS.txt
