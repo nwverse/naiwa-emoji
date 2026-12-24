@@ -6,6 +6,12 @@
 
 需要 Apple 芯片、macOS 13 或更高版本，以及飞书桌面版。安装只需下载上面的 ZIP。无需另外导入 JSON 文件。
 
+<p align="center">
+  <img src="docs/images/naiwa.png" width="684" alt="奶蛙表情面板，左侧显示九个分组，右侧是奶娃分组的 Naiwa思考、Claude 和 DeepSeek 等表情">
+</p>
+
+想在「我想想」后面加一只托着下巴的奶蛙？打开面板按 **⌘5**，就能在「奶娃」分组的第二行找到 **Naiwa思考**。
+
 ## 第一次使用
 
 1. 解压下载的 ZIP，把「奶蛙表情.app」拖到「应用程序」并打开。
@@ -27,6 +33,12 @@
 | 关闭面板 | Esc |
 
 ## 内置分组
+
+按 **⌘9** 切到 **ego meme**。第一行就有「不急但要快」「过程全错结果全对」和「纯吃 Token」。
+
+<p align="center">
+  <img src="docs/images/ego-meme.png" width="684" alt="ego meme 分组的文字表情，包括不急但要快、进度如何了和在修了">
+</p>
 
 | 快捷键 | 分组 | 数量 |
 | --- | --- | ---: |
